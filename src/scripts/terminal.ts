@@ -29,9 +29,9 @@ const SECTIONS = ['about', 'skills', 'experience', 'projects', 'education', 'con
 
 const FILES: Record<string, string[]> = {
   'about.txt': [
-    'Joseph K Anoj — full stack developer, frontend specialist.',
-    'Builds fast, accessible, responsive interfaces in React and Astro.',
-    'Based in India · open to remote & relocation.',
+    'Joseph K Anoj — frontend engineer, 3.5+ years.',
+    'Builds real-time, secure, accessible web applications in React, TypeScript and Next.js.',
+    'Bangalore, India (UTC+5:30) · open to roles in India, remote worldwide & relocation.',
   ],
   'contact.txt': [
     'email     josephkanoj@gmail.com',
@@ -40,11 +40,13 @@ const FILES: Record<string, string[]> = {
     'linkedin  linkedin.com/in/joseph-k-anoj',
   ],
   'stack.txt': [
-    'languages  TypeScript · JavaScript · Java · Python · SQL',
-    'frontend   React · Next.js · Astro · Vite · react-three-fiber',
+    'languages  TypeScript · JavaScript · SQL · Java · Python',
+    'frontend   React · Next.js · Astro · Vite · TanStack Query · Zod · react-three-fiber',
     'styling    Tailwind · Sass · shadcn/ui · MUI · design systems',
     'backend    Node.js · Express · REST · MongoDB · PostgreSQL · Supabase',
-    'devops     GitHub Actions · Azure SWA · Vercel · Playwright',
+    'auth       JWT · Microsoft Entra ID',
+    'testing    Vitest · Playwright · axe-core · Lighthouse',
+    'devops     GitHub Actions · Azure SWA · Vercel · pnpm monorepos',
   ],
 };
 
@@ -232,8 +234,8 @@ const COMMANDS: Record<string, Command> = {
     run: (_a, ctx) =>
       ctx.print([
         accent('joseph k anoj'),
-        out('full stack developer · frontend specialist'),
-        muted('react · astro · typescript · node — india, open to remote'),
+        out('frontend engineer'),
+        muted('react · typescript · next.js · astro — bangalore, india · open to remote & relocation'),
       ]),
   },
 
@@ -244,7 +246,7 @@ const COMMANDS: Record<string, Command> = {
       a.href = '/resume.pdf';
       // Served at /resume.pdf so old links keep working, but saved under the
       // real CV name — same-origin, so the browser honours this.
-      a.download = 'Joseph-K-Anoj-Frontend-Engineer-CV.pdf';
+      a.download = 'Joseph-K-Anoj-CV.pdf';
       a.click();
       ctx.print([muted('downloading resume.pdf...')]);
     },
@@ -626,6 +628,7 @@ export function initTerminal(): void {
     }
   });
 
-  // The footer prompt is the other door in — and the only one a phone has.
-  document.getElementById('termOpen')?.addEventListener('click', () => shell.open());
+  // The on-page doors in: the nav key and the footer prompt. On a phone,
+  // which has no ctrl+K, these are the only ones.
+  document.querySelectorAll('[data-term-open]').forEach((el) => el.addEventListener('click', () => shell.open()));
 }

@@ -1,15 +1,75 @@
 ---
+import { jobs } from '../data/experience';
+import { projects } from '../data/projects';
+
+// Content rule, same as the data files: nothing here is new information.
+// The copy follows the CV's own summary, the readout is assembled from
+// facts stated elsewhere on the page, and every number below either comes
+// straight from the data or is quoted from it.
+const current = jobs.find((j) => j.status === 'current');
+
+const info: { k: string; v: string }[] = [
+  ...(current ? [{ k: 'role', v: `${current.role} @ ${current.company}` }] : []),
+  { k: 'focus', v: 'React · TypeScript · Next.js · Astro' },
+  { k: 'exp', v: '3.5+ years, remote since 2024' },
+  { k: 'degree', v: 'B.Tech, Computer Science and Engineering' },
+  { k: 'location', v: 'Bangalore, India (UTC+5:30)' },
+  { k: 'status', v: 'open to local, remote & relocation' },
+];
+
+const stats: { n: string; label: string }[] = [
+  { n: '3.5+', label: 'years of commercial experience' },
+  { n: '10', label: 'production websites shipped for an AI venture studio' },
+  { n: String(projects.personal.length + projects.client.length), label: 'personal and client projects on this page' },
+  { n: '740', label: 'stack configurations create-clientkit supports' },
+];
 ---
 
 <section class="section shell" id="about">
   <div class="wrap">
     <h2 class="cmd"><span class="sigil">$</span> cat about</h2>
-    <p class="about__text">
-      Full Stack Developer specializing in frontend engineering, with hands-on experience building
-      complex, responsive web interfaces in React and Astro. Skilled at turning Figma designs into
-      accessible, maintainable UIs, integrating REST APIs, and shipping production websites and CMS
-      frontends end to end. Experience spans enterprise eCommerce (Salesforce Commerce Cloud),
-      startups, and freelance product delivery.
-    </p>
+
+    <div class="about">
+      <div>
+        <p class="about__text">
+          I'm a frontend engineer with 3.5+ years of commercial experience building React, TypeScript
+          and Next.js applications. Right now I work across a multi-brand AI venture studio: a
+          real-time AI chat interface, an enterprise supply-chain application with role-based access, a
+          multi-site headless CMS and 10 production websites.
+        </p>
+        <p class="about__text">
+          I take loosely specified features, clarify intent with product and design, and own them
+          through to clean, tested, performant code. I'm strongest at real-time UIs, resilient typed API
+          layers and secure authentication flows. Before this: freelance product delivery, and a
+          high-traffic eCommerce platform at Publicis Sapient for European and US clients. I'm used to
+          working asynchronously in distributed, multicultural teams.
+        </p>
+      </div>
+
+      <div class="sysinfo">
+        <p class="sysinfo__bar" aria-hidden="true">~/joseph $ <span class="cmd-txt">neofetch --short</span></p>
+        <dl class="sysinfo__list">
+          {
+            info.map((row) => (
+              <div class="sysinfo__row">
+                <dt class="sysinfo__k">{row.k}</dt>
+                <dd class="sysinfo__v">{row.v}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </div>
+    </div>
+
+    <ul class="stats">
+      {
+        stats.map((s) => (
+          <li class="stat">
+            <span class="stat__n">{s.n}</span>
+            <span class="stat__l">{s.label}</span>
+          </li>
+        ))
+      }
+    </ul>
   </div>
 </section>

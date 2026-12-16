@@ -70,9 +70,9 @@ export const projects: ProjectGroups = {
       name: 'create-clientkit',
       tagline: 'Frontend project scaffolding CLI',
       type: 'developer tool',
-      // the card uppercases this, so no 'v' prefix — it would read 'V1.7.1'
-      status: 'published · 1.7.1',
-      statusNote: 'v1.7.1 is the current release on npm.',
+      // the card uppercases this, so no 'v' prefix — it would read 'V1.9.1'
+      status: 'published · 1.9.1',
+      statusNote: 'v1.9.1 is the current release on npm — a security update to the versions every generated project installs.',
       year: '2026',
       featured: true,
       tags: ['TypeScript', 'Node.js', 'npm'],
@@ -101,10 +101,11 @@ export const projects: ProjectGroups = {
       overview:
         'A scaffolding CLI for developers who build client websites over and over — freelancers, agencies and frontend teams. It generates the foundation you rebuild every time: layout, a Coming Soon page, a custom 404, SEO metadata, robots.txt, a sitemap, structured data, a favicon, an accessibility baseline and build config — and then gets out of the way. It is not a website builder; you own the generated source from the moment it lands on disk.',
       built:
-        'It started as a single Astro + Tailwind CSS template and now generates Astro, React + Vite or Next.js sites in TypeScript, styled with Tailwind CSS or Bootstrap, optionally with Material UI or Chakra UI and React Router. A compatibility engine resolves the stack and refuses anything it cannot build; each of the 104 supported combinations is generated, installed, typechecked and built in CI before a release. Beyond creating projects, it can upgrade one it generated earlier, and detect and doctor an existing one. The CLI itself is one bundled file with zero runtime dependencies, MIT licensed and published from CI with provenance.',
+        'It started as a single Astro + Tailwind CSS template and now generates Astro, React + Vite or Next.js sites in TypeScript, styled with Tailwind CSS or Bootstrap, optionally with Material UI or Chakra UI and React Router. A compatibility engine resolves the stack and refuses anything it cannot build: 22 stacks are supported, 740 configurations once optional features are counted, and the 3,300+ automated tests plan every one of them in CI on Windows, macOS and Linux. Beyond creating projects, it can upgrade one it generated earlier, and detect and doctor an existing one. The CLI itself is one bundled file with zero runtime dependencies, MIT licensed and published from CI with provenance.',
       features: [
         'Astro, React + Vite or Next.js, with Tailwind CSS or Bootstrap, Material UI or Chakra UI, and React Router',
-        'A compatibility engine that refuses an unbuildable stack and names the reason — 104 supported combinations, each built in CI before a release',
+        'A compatibility engine that refuses an unbuildable stack and names the reason — 22 supported stacks, 740 configurations with optional features',
+        'Opt-in search features for Next.js: canonical URL, robots.txt, sitemap and schema.org structured data',
         'Start from Astro + Tailwind, React + Tailwind or Next.js + Tailwind in one keystroke, or Custom for every stack question',
         'upgrade re-generates a project against its recorded stack: nothing is ever deleted, files it did not plan are never touched, and a failure changes nothing',
         'detect and doctor are read-only: one reports what an existing project is built with, the other diagnoses what needs attention first',
@@ -190,6 +191,11 @@ export const projects: ProjectGroups = {
       stack: ['React Flow', 'Context API', 'localStorage'],
       overview:
         'Dynamic flowchart app built with React Flow, Context API, and persistent local storage for saving workflows.',
+      features: [
+        'Drag-and-drop nodes',
+        'Context API state management',
+        'Workflows persisted to local storage',
+      ],
       live: "https://josuk22.github.io/Work_Flow-Builder/",
       repo: "https://github.com/JosuK22/Work_Flow-Builder",
     },
@@ -228,6 +234,61 @@ export const projects: ProjectGroups = {
   ],
   client: [
     {
+      file: 'supply-chain-app.tsx',
+      name: 'Enterprise Supply-Chain App',
+      tagline: 'Order, artwork and supplier workflows',
+      type: 'enterprise app',
+      status: 'in development',
+      statusNote: 'Pre-production. Built for a manufacturing client.',
+      tags: ['React 19', 'TypeScript', 'Entra ID'],
+      stack: [
+        'React 19',
+        'TypeScript',
+        'Vite',
+        'Tailwind CSS',
+        'shadcn/ui',
+        'React Router 7',
+        'TanStack Query',
+        'React Hook Form',
+        'Zod',
+        'Microsoft Entra ID',
+        'pnpm monorepo',
+      ],
+      overview:
+        'React frontend of an enterprise supply-chain application for a manufacturing client, covering sales orders, artwork approval, suppliers and administration, in two languages.',
+      features: [
+        'Filterable sales-order lists with bulk actions and Excel export',
+        'Artwork-comparison and approval workflow',
+        'Supplier quotations, purchase-order tracking and a supplier portal',
+        'Admin console with six-role access control and per-section permissions',
+      ],
+      architecture:
+        'A pnpm monorepo — main app, monitoring app, and a shared package for types, validation and API logic — with Microsoft Entra ID sign-in, against a Go REST API.',
+      live: null,
+      repo: null,
+    },
+    {
+      file: 'fred.tsx',
+      name: 'Fred',
+      tagline: 'AI assistant with streaming chat',
+      type: 'ai product',
+      status: 'in development',
+      tags: ['React', 'TypeScript', 'SSE'],
+      stack: ['React 18', 'TypeScript', 'Vite', 'TanStack Query', 'Zod', 'Axios', 'SSE', 'pnpm monorepo'],
+      overview:
+        'Frontend of an AI assistant, architected so the web app and a future React Native app share one logic layer.',
+      features: [
+        'SSE token-streaming chat with optimistic messages and request cancellation',
+        'Cursor-paged infinite history',
+        'File upload with lifecycle polling',
+        'Access tokens held in memory only, with the refresh token in an HTTP-only cookie',
+      ],
+      architecture:
+        'A pnpm monorepo with a platform-agnostic shared package for the API client, auth, hooks and Zod schemas. The shared Axios client handles token refresh with request locking, queued retries with backoff, request deduplication, offline detection and trace-ID propagation.',
+      live: null,
+      repo: null,
+    },
+    {
       file: 'beyondz-corporate.tsx',
       name: 'BeyondZ Corporate Site',
       tagline: 'Corporate site with admin CMS',
@@ -246,18 +307,19 @@ export const projects: ProjectGroups = {
       repo: null,
     },
     {
-      file: 'wsf-globe.tsx',
+      file: 'world-startup-federation.astro',
       name: 'World Startup Federation',
-      tagline: 'Membership site with 3D globe',
+      // what it is, not its flashiest part — the globe is one feature below
+      tagline: 'Global startup community membership site',
       type: 'membership site',
-      tags: ['Astro', 'React Three Fiber', 'Three.js'],
+      tags: ['Astro', 'Three.js', 'REST APIs'],
       stack: ['Astro', 'React Three Fiber', 'Three.js', 'REST APIs'],
       overview:
         'Membership site for a global startup community, featuring a Three.js/react-three-fiber 3D globe hero, an interactive AI-persona chat feature, and a typed client consuming an in-house headless CMS API with retry/backoff.',
       features: [
-        'Three.js / react-three-fiber 3D globe hero',
-        'Interactive AI-persona chat feature',
         'Typed client consuming an in-house headless CMS API, with retry/backoff',
+        'Interactive AI-persona chat feature',
+        'Three.js / react-three-fiber 3D globe hero',
       ],
       live: null,
       repo: null,
@@ -282,16 +344,18 @@ export const projects: ProjectGroups = {
     {
       file: 'cms-frontend.jsx',
       name: 'BeyondZ CMS Admin Console',
-      tagline: 'Headless CMS admin console',
+      tagline: 'Multi-site headless CMS admin console',
       type: 'admin console',
       tags: ['React', 'MUI', 'REST APIs'],
       stack: ['React', 'MUI', 'REST APIs', 'Material Dashboard'],
       overview:
-        "Admin console for BeyondZ's in-house headless CMS platform, built on Material Dashboard with charts, data tables, and a submissions-review view, integrated entirely against backend REST APIs.",
+        "Admin console for BeyondZ's in-house headless CMS platform, which serves many company websites. Built on Material Dashboard and integrated entirely against backend REST APIs.",
       features: [
-        'Charts',
-        'Data tables',
-        'Submissions-review view',
+        'Seven content types, with rich-text editing and a media library',
+        'Form builder with submission inbox and CSV export',
+        'Email-template editor with live preview',
+        'User management, per-site settings and JWT login',
+        'Charts and data tables',
         'Integrated entirely against backend REST APIs',
       ],
       live: null,

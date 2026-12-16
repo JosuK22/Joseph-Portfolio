@@ -3,21 +3,16 @@
  * already on this machine. No puppeteer, no 300 MB download — the portfolio
  * ships zero framework JS and the resume build stays as light.
  *
- *   node resume/build-resume.mjs             -> resume/generated-resume.pdf
- *   node resume/build-resume.mjs --publish   -> public/resume.pdf (goes live)
- *
- * IMPORTANT: the live download at public/resume.pdf is currently a
- * hand-authored CV (resume/Joseph-K-Anoj-Frontend-Developer-CV.pdf), NOT the
- * output of this script. So this no longer writes there by default — doing so
- * would silently replace the real CV with a stale generated one. Pass
- * --publish only when you actually intend this HTML to become the live file.
+ *   node resume/build-resume.mjs             -> resume/Joseph-K-Anoj-CV.pdf
+ *   node resume/build-resume.mjs --publish   -> also public/resume.pdf (the
+ *                                               file the site serves)
  *
  * Page size, margins and the "print backgrounds" behaviour all come from the
  * @page rule inside resume.html, so this script never has to know the layout.
  */
 
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdirSync, readFileSync, statSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync, readFileSync, statSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
@@ -25,9 +20,8 @@ const here = dirname(fileURLToPath(import.meta.url));
 const source = resolve(here, 'resume.html');
 
 const publish = process.argv.includes('--publish');
-const output = publish
-  ? resolve(here, '..', 'public', 'resume.pdf')
-  : resolve(here, 'generated-resume.pdf');
+const output = resolve(here, 'Joseph-K-Anoj-CV.pdf');
+const live = resolve(here, '..', 'public', 'resume.pdf');
 
 const CANDIDATES = [
   process.env.CHROME_PATH,
@@ -71,15 +65,18 @@ execFileSync(
 
 const { size } = statSync(output);
 
-// The resume must stay one page — surface the count on every build so a
-// content edit that silently spills onto page two is caught immediately.
+// The CV must stay two pages — surface the count on every build so a
+// content edit that silently spills onto page three is caught immediately.
 const pdf = readFileSync(output).toString('latin1');
 const pages = pdf.match(/\/Type\s*\/Pages[^>]*?\/Count\s+(\d+)/)?.[1] ?? '?';
 
 console.log(`✓ ${output}  (${(size / 1024).toFixed(0)} KB, ${pages} page(s))  via ${browser}`);
-if (pages !== '1') {
-  console.warn(`  ! Expected 1 page, got ${pages}. Trim content or spacing in resume.html.`);
+if (pages !== '2') {
+  console.warn(`  ! Expected 2 pages, got ${pages}. Trim content or spacing in resume.html.`);
 }
-if (!publish) {
-  console.log('  (preview only — the live download is unchanged. Use --publish to replace it.)');
+if (publish) {
+  copyFileSync(output, live);
+  console.log(`✓ ${live}`);
+} else {
+  console.log('  (the live download is unchanged. Use --publish to update public/resume.pdf too.)');
 }
