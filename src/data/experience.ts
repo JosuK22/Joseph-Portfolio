@@ -2,7 +2,7 @@ export interface ExperienceProject {
   /** A label for the module — a compression of `description`, never new
    *  information. */
   name: string;
-  /** The original bullet, verbatim. */
+  /** What was built, as the CV states it. */
   description: string;
   /** Only technologies named in `description`. */
   tech?: string[];
@@ -45,10 +45,8 @@ export interface Job {
   outcomes: string[];
 }
 
-/* Every `description`, `responsibilities` and `outcomes` string below is an
-   original bullet, word for word — the redesign only decides which tab a
-   bullet belongs in. `name`, `category`, `overview`, `location`, `status`,
-   `stack` and `projectCount` are drawn from those same sentences. */
+/* Everything below restates the CV (resume/resume.html) — same roles, dates,
+   numbers and claims. Change the CV first, then bring this file into line. */
 export const jobs: Job[] = [
   {
     role: 'Frontend Developer',
@@ -58,73 +56,86 @@ export const jobs: Job[] = [
     status: 'current',
     category: 'frontend',
     overview:
-      'Frontend work across a multi-brand startup studio — production marketing and corporate sites, an in-house headless CMS console, and interactive 3D and AI-chat features, all on a shared component library and CI/CD pipeline.',
-    // no count: one bullet covers "8+" sites, so any total would be a guess
-    stackPreview: ['Astro', 'React', 'Next.js', 'Three.js'],
+      'Frontend for a multi-brand AI venture studio — an enterprise supply-chain web application, the AI assistant Fred, a multi-site headless CMS and 10 production websites.',
+    // no count: the CMS and the sites each cover many, so any total would be a guess
+    stackPreview: ['React', 'TypeScript', 'Next.js', 'Astro', 'TanStack Query'],
     stack: [
-      { label: 'frontend', items: ['Astro', 'React', 'Next.js'] },
-      { label: '3d / graphics', items: ['Three.js', 'react-three-fiber'] },
-      { label: 'styling', items: ['MUI'] },
-      { label: 'backend / data', items: ['Supabase', 'REST APIs'] },
+      { label: 'frontend', items: ['React 19', 'TypeScript', 'Next.js 15', 'Astro', 'Vite', 'React Router 7'] },
+      { label: 'data / forms', items: ['TanStack Query', 'Axios', 'React Hook Form', 'Zod'] },
+      { label: 'styling', items: ['Tailwind CSS', 'shadcn/ui', 'MUI'] },
+      { label: '3d / motion', items: ['three.js', 'React Three Fiber', 'GSAP', 'Lenis', 'Lottie', 'Motion', 'Canvas'] },
+      { label: 'api / auth', items: ['REST APIs', 'SSE', 'JWT', 'Microsoft Entra ID', 'Azure Functions', 'Supabase'] },
       { label: 'testing', items: ['Playwright'] },
-      { label: 'infrastructure', items: ['Azure Static Web Apps', 'CI/CD'] },
+      { label: 'infrastructure', items: ['pnpm monorepos', 'GitHub Actions', 'Azure Static Web Apps'] },
     ],
     responsibilities: [
-      'Build complex, responsive layouts in Astro using design tokens, reusable layouts, and a scoped component architecture to keep a large UI consistent and maintainable.',
-      'Implemented advanced interactive frontend features including a Three.js/react-three-fiber 3D globe hero and an AI-persona chat UI, with Playwright test coverage and Azure Static Web Apps CI/CD across dev/prod environments.',
+      'Designed a shared Axios client with token refresh and request locking, queued retries with backoff, request deduplication, offline detection and trace-ID propagation; access tokens held in memory only, with the refresh token in an HTTP-only cookie.',
+      'Built SSE token-streaming chat with optimistic messages, request cancellation, cursor-paged infinite history and file upload with lifecycle polling.',
+      'Wired forms to the CMS forms API and Azure Functions endpoints, with Calendly booking, a Razorpay payment step, GeoNames lookup, GA4 with Consent Mode v2, and SEO / AI-search setup (sitemaps, robots.txt, llms.txt).',
+      'Built three.js and React Three Fiber 3D globes with bloom post-processing, GSAP and Lenis scroll storytelling, Canvas particle animations, and interactive tools: a shelf-price calculator, a regulatory-approvals checker and a white-label AI assistant configurator.',
     ],
     projects: [
       {
-        name: 'Multi-brand studio websites',
+        name: 'Enterprise supply-chain application',
         description:
-          'Delivered 8+ production marketing and corporate websites (including VentureFactory.AI, BeyondZ, World Startup Federation, and GETAI Foundation) for a multi-brand startup studio, sharing a common component library and CI/CD pipeline across properties.',
-        tech: ['CI/CD'],
+          'Building the React frontend for a manufacturing client (pre-production): sales-order lists with bulk actions and Excel export, an artwork-comparison and approval workflow, supplier quotations and purchase-order tracking, a supplier portal, and an admin console with six-role access control, in two languages. A pnpm monorepo with Microsoft Entra ID sign-in, against a Go REST API.',
+        tech: ['React 19', 'TypeScript', 'Vite', 'Tailwind CSS', 'shadcn/ui', 'TanStack Query', 'Microsoft Entra ID'],
       },
       {
-        name: 'In-house headless CMS platform',
+        name: 'Fred — AI assistant',
         description:
-          "Built the frontend for an in-house headless CMS platform — a React/MUI admin console for content management and submissions review — and typed API clients (with retry/backoff) that consume the CMS's REST API from production client sites.",
-        tech: ['React', 'MUI', 'REST APIs'],
+          'Architecting the frontend as a pnpm monorepo with a platform-agnostic shared package for the API client, auth, hooks and Zod schemas, so web and a future React Native app share one logic layer.',
+        tech: ['React 18', 'TypeScript', 'Vite', 'TanStack Query', 'Zod'],
       },
       {
-        name: 'Next.js corporate site',
+        name: 'Multi-site headless CMS',
         description:
-          'Built the frontend of a Next.js corporate site, including a password-gated admin dashboard UI for blog and case-study content with rich-text editing and image upload, integrated against a Supabase backend.',
-        tech: ['Next.js', 'Supabase'],
+          'Built the React admin console for an in-house CMS serving many company websites: seven content types, a form builder with submission inbox and CSV export, an email-template editor with live preview, rich-text editing, media library, user management, per-site settings and JWT login. Added a small backend feature so CMS-built forms can send PDFs.',
+        tech: ['React', 'MUI', 'REST APIs', 'JWT'],
+      },
+      {
+        name: 'Production websites',
+        description:
+          'Shipped 10 company, product and marketing websites (including VentureFactory.AI, BeyondZ, World Startup Federation and GETAI Foundation) on a shared component library and design tokens, deployed to Azure via GitHub Actions. One includes a password-gated Supabase admin dashboard.',
+        tech: ['Astro', 'Next.js 15', 'React 19', 'Tailwind CSS', 'Supabase', 'GitHub Actions'],
+      },
+      {
+        name: 'AI report product website',
+        description:
+          'Built the website and lead-capture flow for an AI-powered report product: visitors enter their company website and receive a tailored PDF report.',
+        tech: ['GSAP', 'Lenis', 'Calendly', 'GA4'],
       },
     ],
     outcomes: [],
   },
   {
-    role: 'Freelance Developer',
+    role: 'Freelance Frontend Developer',
     company: 'Self-employed',
     dates: 'Oct 2024 – Jul 2025',
     location: 'Remote',
     status: 'completed',
-    category: 'full stack',
+    category: 'frontend',
     overview:
-      'Client work delivered end to end — a full-stack management application, an IoT dashboard UI, and a responsive startup marketing website — each built from scratch against accessibility and design-system guidelines.',
+      'Client work delivered end to end — a full-stack management application, a real-time IoT dashboard UI and a responsive startup marketing site.',
     projectCount: 3,
-    stackPreview: ['React.js', 'Wix Studio', 'CSS'],
+    stackPreview: ['React', 'Wix Studio', 'CSS'],
     stack: [
-      { label: 'frontend', items: ['React.js'] },
+      { label: 'frontend', items: ['React'] },
       { label: 'styling', items: ['CSS'] },
       { label: 'platform', items: ['Wix Studio'] },
     ],
     responsibilities: [
-      'Delivered complete product UI/UX from scratch, following accessibility and design-system guidelines.',
+      'Delivered product UI from scratch against accessibility and design-system guidelines.',
     ],
     projects: [
       {
         name: 'Client management application',
-        description:
-          "Built a full-stack management application that increased a client's productivity by an estimated 15–25%.",
+        description: 'Built a full-stack management application that replaced manual tracking.',
       },
       {
         name: 'IoT dashboard UI',
-        description:
-          'Designed and built an IoT dashboard UI in React.js focused on usability and real-time interactivity.',
-        tech: ['React.js'],
+        description: 'Built a real-time IoT dashboard UI in React focused on usability and live data interaction.',
+        tech: ['React'],
       },
       {
         name: 'Startup marketing website',
@@ -132,7 +143,9 @@ export const jobs: Job[] = [
         tech: ['Wix Studio', 'CSS'],
       },
     ],
-    outcomes: [],
+    outcomes: [
+      'The management application’s client reported an estimated 15–25% productivity gain.',
+    ],
   },
   {
     role: 'Full Stack Developer Intern',
@@ -142,7 +155,7 @@ export const jobs: Job[] = [
     status: 'completed',
     category: 'full stack',
     overview:
-      'Full-stack internship building two MERN applications end to end — a quiz builder implemented from Figma designs, and a task manager with JWT authentication and secure REST endpoints.',
+      'Full-stack internship building two MERN applications end to end — a quiz builder implemented from Figma designs, and a task manager with JWT authentication and secured REST endpoints.',
     projectCount: 2,
     stackPreview: ['MERN', 'JWT', 'REST APIs', 'Figma'],
     stack: [
@@ -161,8 +174,27 @@ export const jobs: Job[] = [
       {
         name: 'Task Manager',
         description:
-          'Created Task Manager, a full app with JWT-based authentication, CRUD operations, and secure REST API endpoints.',
+          'Built Task Manager, a full app with JWT-based authentication, CRUD operations, and secured REST API endpoints.',
         tech: ['JWT', 'REST APIs'],
+      },
+    ],
+    outcomes: [],
+  },
+  {
+    role: 'Full Stack Development',
+    company: 'Independent Study',
+    dates: 'Jan 2023 – Dec 2023',
+    location: 'India',
+    status: 'completed',
+    category: 'full stack',
+    overview: 'A year retraining from frontend into full-stack development.',
+    stackPreview: ['Authentication', 'CRUD APIs'],
+    stack: [],
+    responsibilities: [],
+    projects: [
+      {
+        name: 'Practice applications',
+        description: 'Built small apps with authentication and CRUD APIs.',
       },
     ],
     outcomes: [],
@@ -171,11 +203,11 @@ export const jobs: Job[] = [
     role: 'Associate Developer L1',
     company: 'Publicis Sapient',
     dates: 'Feb 2022 – Dec 2022',
-    location: 'Bangalore',
+    location: 'Bangalore, India',
     status: 'completed',
     category: 'frontend',
     overview:
-      'Front-end delivery on enterprise client products — a high-traffic Salesforce Commerce Cloud storefront and a hotel-management system — inside Agile teams holding to web-performance standards.',
+      'Frontend delivery on enterprise client products — a high-traffic Salesforce Commerce Cloud storefront and a hotel-management system — in a global delivery team serving European and US clients.',
     projectCount: 2,
     stackPreview: ['Salesforce Commerce Cloud', 'Agile'],
     stack: [
@@ -183,19 +215,19 @@ export const jobs: Job[] = [
       { label: 'practice', items: ['Agile'] },
     ],
     responsibilities: [
-      'Collaborated in Agile teams, conducted code reviews, and upheld web-performance standards.',
+      'Worked in Agile teams, with code reviews against web-performance standards.',
     ],
     projects: [
       {
         name: 'eCommerce platform',
         description:
-          'Developed front-end features for a high-traffic eCommerce platform on Salesforce Commerce Cloud (SFCC).',
+          'Developed frontend features for a high-traffic eCommerce platform on Salesforce Commerce Cloud (SFCC), in a global delivery team serving European and US clients.',
         tech: ['Salesforce Commerce Cloud (SFCC)'],
       },
       {
         name: 'Hotel-management system',
         description:
-          'Led front-end development for a hotel-management system covering booking, room availability, and backend authentication.',
+          'Led frontend development of a hotel-management system covering booking, availability and authentication.',
       },
     ],
     outcomes: [],

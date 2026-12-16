@@ -27,7 +27,7 @@ const links = [
         <button class="nav__tool" type="button" data-sound-toggle aria-pressed="true" title="Toggle interface sounds">
           sfx <span data-sound-state>on</span>
         </button>
-        <a class="nav__tool nav__tool--solid" href="/resume.pdf" download="Joseph-K-Anoj-Frontend-Engineer-CV.pdf">
+        <a class="nav__tool nav__tool--solid" href="/resume.pdf" download="Joseph-K-Anoj-CV.pdf">
           resume <span aria-hidden="true">↓</span>
         </a>
       </span>
@@ -42,7 +42,7 @@ const links = [
 
   <div class="nav__mobile shell" id="navMobile">
     {links.map((l) => <a href={l.href} data-close>{l.label}</a>)}
-    <a href="/resume.pdf" download="Joseph-K-Anoj-Frontend-Engineer-CV.pdf" data-close>resume ↓</a>
+    <a href="/resume.pdf" download="Joseph-K-Anoj-CV.pdf" data-close>resume ↓</a>
     <button type="button" data-term-open data-close>&gt;_ open terminal</button>
     <button type="button" data-sound-toggle aria-pressed="true">sfx: <span data-sound-state>on</span></button>
   </div>

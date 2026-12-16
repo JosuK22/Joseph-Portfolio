@@ -1,414 +1,353 @@
 <!doctype html>
-<html lang="en-GB">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
-    <title>Joseph K Anoj — Frontend Developer</title>
+    <title>Joseph K Anoj - Frontend Engineer CV</title>
     <style>
       /* ==========================================================
-         Print-first, parser-first resume.
+         Source of the live CV. Build with: node resume/build-resume.mjs
 
-         Targeting: Europe/UK roles (A4, British spelling), remote or
-         relocation. Single column, no tables, no images, no text boxes,
-         no header/footer regions.
+         One CV for roles in India and abroad: A4, two pages, no photo,
+         date of birth or marital status.
 
-         Deliberate ATS constraints — each of these breaks a real parser
+         Deliberate ATS constraints - each of these breaks a real parser
          if violated, so do not "improve" them back:
 
-         1. NO letter-spacing on headings. Tracked-out capitals are the
-            classic cause of "S U M M A R Y" in extracted text.
-         2. NO CSS generated content (::before/::after) for separators.
-            It renders as glyphs but is invisible in the DOM and lands in
-            unpredictable places in the content stream. Separators are
-            literal characters in the markup instead.
-         3. NO text-align: justify. Variable word spacing makes extractors
-            insert or drop spaces mid-line.
-         4. NO grid/multi-column for content. The skills block is plain
-            block flow with real "Label: value" text, which parsers read
-            as key/value pairs.
-         5. ASCII separators (| and -) rather than typographic glyphs in
-            structural positions, so nothing depends on the CMap resolving
-            an en dash or a middot correctly.
+         1. NO letter-spacing on headings ("S U M M A R Y" in extraction).
+         2. NO ::before/::after separators; use literal characters.
+         3. NO text-align: justify.
+         4. NO grid, columns, tables, images or text boxes.
+         5. ASCII "|" separators in structural positions.
 
-         The single title/date flex row is kept: DOM order matches visual
-         order, and it is standard in every ATS-friendly template.
+         The title/date flex row is fine: DOM order matches visual order.
          ========================================================== */
-
-      :root {
-        --ink: #14181c;
-        --body: #2c3339;
-        --muted: #5d686f;
-        --accent: #14603a;
-        --rule: #d3dad6;
-      }
-
-      @page {
-        size: A4;
-        margin: 11mm 13mm;
-      }
-
-      * {
-        box-sizing: border-box;
-      }
-
-      html {
-        -webkit-print-color-adjust: exact;
-        print-color-adjust: exact;
-      }
-
+      @page { size: A4; margin: 12mm 14mm; }
+      * { box-sizing: border-box; }
       body {
         margin: 0;
-        font-family: 'Segoe UI', Arial, Helvetica, sans-serif;
-        font-size: 9.1pt;
-        line-height: 1.25;
-        color: var(--body);
+        font-family: Arial, 'Liberation Sans', Helvetica, sans-serif;
+        font-size: 9.2pt;
+        line-height: 1.32;
+        color: #1b1b1b;
       }
-
-      a {
-        color: inherit;
-        text-decoration: none;
-      }
-
-      /* ---------- header ---------- */
-      header {
-        border-bottom: 1.5pt solid var(--accent);
-        padding-bottom: 4pt;
-        margin-bottom: 6pt;
-      }
-
-      h1 {
-        margin: 0;
-        font-size: 20pt;
-        line-height: 1.05;
-        font-weight: 700;
-        color: var(--ink);
-      }
-
-      .title {
-        margin: 2.5pt 0 0;
-        font-size: 10.5pt;
-        font-weight: 600;
-        text-transform: uppercase;
-        color: var(--accent);
-      }
-
-      .contact {
-        margin: 4pt 0 0;
-        font-size: 8.6pt;
-        color: var(--muted);
-      }
-
-      /* ---------- sections ---------- */
-      section {
-        margin-bottom: 4pt;
-      }
-
+      a { color: inherit; text-decoration: none; }
+      h1 { margin: 0; font-size: 19pt; line-height: 1.1; color: #111; }
+      .title { margin: 3pt 0 4pt; font-size: 11pt; font-weight: 700; }
+      .contact { margin: 0 0 1pt; font-size: 8.8pt; }
       h2 {
-        margin: 0 0 3.5pt;
-        font-size: 9pt;
-        font-weight: 700;
-        text-transform: uppercase;
-        color: var(--accent);
-        border-bottom: 0.6pt solid var(--rule);
+        margin: 9pt 0 4pt;
         padding-bottom: 2pt;
+        border-bottom: 1pt solid #222;
+        font-size: 10.5pt;
+        text-transform: uppercase;
+        break-after: avoid;
       }
-
-      .summary {
-        margin: 0;
-      }
-
-      /* ---------- experience ---------- */
-      .role {
-        margin-bottom: 3.5pt;
-        break-inside: avoid;
-      }
-
-      .role:last-child {
-        margin-bottom: 0;
-      }
-
-      .role__head {
-        display: flex;
-        justify-content: space-between;
-        align-items: baseline;
-        gap: 10pt;
-      }
-
-      .role__title {
-        margin: 0;
-        font-size: 10.2pt;
-        font-weight: 700;
-        color: var(--ink);
-      }
-
-      .role__dates {
-        flex: none;
-        font-size: 8.6pt;
-        color: var(--muted);
-        white-space: nowrap;
-      }
-
-      .role__org {
-        margin: 0.5pt 0 3pt;
-        font-size: 9.4pt;
-        font-style: italic;
-        color: var(--muted);
-      }
-
-      ul {
-        margin: 0;
-        padding-left: 12pt;
-      }
-
-      li {
-        margin-bottom: 0.8pt;
-      }
-
-      li::marker {
-        color: var(--accent);
-      }
-
-      strong {
-        color: var(--ink);
-        font-weight: 600;
-      }
-
-      /* ---------- projects ---------- */
-      .project {
-        margin-bottom: 4pt;
-        break-inside: avoid;
-      }
-
-      .project:last-child {
-        margin-bottom: 0;
-      }
-
-      .project__name {
-        font-weight: 700;
-        color: var(--ink);
-      }
-
-      .project__stack {
-        font-size: 8.4pt;
-        color: var(--muted);
-      }
-
-      /* ---------- skills (plain block flow, "Label: value") ---------- */
-      .skill {
-        margin: 0 0 1.6pt;
-      }
-
-      .skill:last-child {
-        margin-bottom: 0;
-      }
-
-      .skill b {
-        color: var(--accent);
-        font-weight: 700;
-      }
-
-      /* ---------- education ---------- */
-      .edu__head {
-        display: flex;
-        justify-content: space-between;
-        align-items: baseline;
-        gap: 10pt;
-      }
-
-      .edu__degree {
-        margin: 0;
-        font-size: 10pt;
-        font-weight: 700;
-        color: var(--ink);
-      }
-
-      .edu__org {
-        margin: 0.5pt 0 0;
-        font-size: 9.4pt;
-        font-style: italic;
-        color: var(--muted);
-      }
+      p { margin: 0 0 3pt; }
+      .entry { margin-bottom: 5pt; }
+      .entry--keep { break-inside: avoid; }
+      .head { display: flex; justify-content: space-between; gap: 10pt; break-after: avoid; }
+      h3 { margin: 0; font-size: 9.6pt; }
+      .dates { flex: none; font-weight: 700; white-space: nowrap; }
+      .sub { margin: 0 0 1.5pt; font-style: italic; color: #444; break-after: avoid; }
+      ul { margin: 0; padding-left: 12pt; }
+      li { margin-bottom: 1.2pt; break-inside: avoid; }
+      .skill { margin-bottom: 1.5pt; }
     </style>
   </head>
 
   <body>
     <header>
       <h1>Joseph K Anoj</h1>
-      <p class="title">Frontend Developer</p>
+      <p class="title">Frontend Engineer | React, TypeScript, Next.js</p>
       <p class="contact">
-        josephkanoj@gmail.com | +91 97447 88125 | India | Open to relocation &amp; remote
+        <a href="mailto:josephkanoj@gmail.com">josephkanoj@gmail.com</a> |
+        <a href="tel:+919744788125">+91 97447 88125</a> | Bangalore, India (IST, UTC+5:30)
       </p>
       <p class="contact">
-        josephk.dev | github.com/JosuK22 | linkedin.com/in/joseph-k-anoj
+        <a href="https://josephk.dev">josephk.dev</a> |
+        <a href="https://github.com/JosuK22">github.com/JosuK22</a> |
+        <a href="https://linkedin.com/in/joseph-k-anoj">linkedin.com/in/joseph-k-anoj</a> |
+        <a href="https://www.npmjs.com/package/create-clientkit">npmjs.com/package/create-clientkit</a>
+      </p>
+      <p class="contact">
+        Open to: Bangalore, Hyderabad, Chennai and Kochi (on-site or hybrid) | Remote worldwide |
+        Relocation abroad
       </p>
     </header>
 
     <section>
       <h2>Summary</h2>
-      <p class="summary">
-        Frontend Developer with 3+ years building production web interfaces in React, Next.js and
-        Astro, working remote-first with distributed teams throughout. Currently ship the frontend
-        across a multi-brand startup studio on a shared component library and CI/CD pipeline.
-        Strong on translating Figma into accessible, responsive, maintainable UI, integrating REST
-        APIs, and carrying interactive work (3D, animation, real-time dashboards) from prototype to
-        production. Also comfortable across the MERN stack from internship and freelance work.
+      <p>
+        Frontend engineer with 3.5+ years of commercial experience building React, TypeScript and
+        Next.js applications: a real-time AI chat interface with SSE streaming, an enterprise
+        supply-chain application with Microsoft Entra ID sign-in and six-role access control, a
+        multi-site headless CMS and 10 production websites. Earlier, frontend work on a high-traffic
+        eCommerce platform at Publicis Sapient, in a global delivery team serving European and US
+        clients.
+      </p>
+      <p>
+        I take loosely specified features, clarify intent with product and design, and own them
+        through to clean, tested, performant code. Strengths include real-time UIs, resilient typed
+        API layers, secure authentication flows and automated testing in CI. I use AI coding tools
+        every day and review what they produce to the same standard as my own code. Working remotely
+        since 2024, and comfortable collaborating asynchronously in distributed, multicultural teams.
       </p>
     </section>
 
     <section>
       <h2>Experience</h2>
 
-      <article class="role">
-        <div class="role__head">
-          <h3 class="role__title">Frontend Developer</h3>
-          <span class="role__dates">Jul 2025 - Present</span>
+      <article class="entry">
+        <div class="head">
+          <h3>Frontend Developer | BeyondZ / Venture Way</h3>
+          <span class="dates">Jul 2025 – Present</span>
         </div>
-        <p class="role__org">BeyondZ / Venture Way - Remote</p>
+        <p class="sub">
+          Remote | Enterprise web app, AI products, a multi-site headless CMS and 10 production
+          websites for a multi-brand AI venture studio
+        </p>
         <ul>
           <li>
-            Delivered <strong>8+ production marketing and corporate sites</strong> for a multi-brand
-            startup studio, including VentureFactory.AI, BeyondZ, World Startup Federation and the
-            GETAI Foundation, on a shared component library, design-token system and GitHub Actions
-            pipeline that keep a large multi-site UI consistent and maintainable.
+            <strong>Enterprise web application:</strong> Building the React frontend of a
+            supply-chain application for a manufacturing client (pre-production): filterable
+            sales-order lists with bulk actions and Excel export, an artwork-comparison and approval
+            workflow, supplier quotations and purchase-order tracking, a supplier portal, and an
+            admin console with six-role access control and per-section permissions, in two languages.
           </li>
           <li>
-            Built the frontend of an in-house <strong>headless CMS platform</strong>: a React/MUI
-            admin console for content management and submissions review, plus typed API clients with
-            retry/backoff that consume the CMS REST API from production client sites.
+            <strong>Enterprise app architecture:</strong> pnpm monorepo (main app, monitoring app,
+            shared package for types, validation and API logic) in React 19, strict TypeScript, Vite
+            6, Tailwind 4, shadcn/ui, React Router 7, TanStack Query, React Hook Form and Zod, with
+            Microsoft Entra ID sign-in, against a Go REST API.
           </li>
           <li>
-            Built the frontend of a <strong>Next.js corporate site</strong>, including a
-            password-gated admin dashboard for blog and case-study content with rich-text editing and
-            image upload, integrated against a Supabase backend.
+            <strong>AI product architecture:</strong> Architecting the frontend of Fred, an AI
+            assistant, as a pnpm monorepo (React 18, TypeScript, Vite, TanStack Query) with a
+            platform-agnostic shared package for the API client, auth, hooks and Zod schemas, so web
+            and a future React Native app share one logic layer.
           </li>
           <li>
-            Implemented advanced interactive features, including a <strong>Three.js /
-            react-three-fiber 3D globe hero</strong>, an AI-persona chat UI and animated
-            neural-network hero graphics, with Playwright coverage and Azure Static Web Apps CI/CD
-            across dev and production.
+            <strong>Real-time UI:</strong> Built SSE token-streaming chat with optimistic messages,
+            request cancellation, cursor-paged infinite history and file upload with lifecycle
+            polling.
+          </li>
+          <li>
+            <strong>API integration and security:</strong> Designed a shared Axios client with token
+            refresh and request locking, queued retries with backoff, request deduplication, offline
+            detection and trace-ID propagation; access tokens held in memory only, with the refresh
+            token in an HTTP-only cookie.
+          </li>
+          <li>
+            <strong>Multi-site headless CMS:</strong> Built the React admin console for an in-house
+            CMS serving many company websites: seven content types, a form builder with submission
+            inbox and CSV export, an email-template editor with live preview, rich-text editing,
+            media library, user management, per-site settings and JWT login. Added a small backend
+            feature so CMS-built forms can send PDFs.
+          </li>
+          <li>
+            <strong>Production websites:</strong> Shipped 10 company, product and marketing websites
+            in Astro and Next.js 15 (App Router, static export) with React 19 islands and Tailwind, on
+            a shared component library and design tokens, deployed to Azure via GitHub Actions. One
+            includes a password-gated Supabase admin dashboard. Also built the website and
+            lead-capture flow for an AI-powered product that sends visitors a tailored PDF report.
+          </li>
+          <li>
+            <strong>Forms, payments and growth:</strong> Wired forms to the CMS forms API and Azure
+            Functions endpoints, with Calendly booking, a Razorpay payment step, GeoNames lookup, GA4
+            with Consent Mode v2, Google Ads tracking, and SEO / AI-search setup (sitemaps,
+            robots.txt, llms.txt).
+          </li>
+          <li>
+            <strong>Interactive and 3D UI:</strong> Built three.js and React Three Fiber 3D globes
+            with bloom post-processing, GSAP and Lenis scroll storytelling, Canvas particle
+            animations, Lottie and Motion, plus interactive tools: a shelf-price calculator, a
+            regulatory-approvals checker and a white-label AI assistant configurator.
           </li>
         </ul>
       </article>
 
-      <article class="role">
-        <div class="role__head">
-          <h3 class="role__title">Freelance Frontend Developer</h3>
-          <span class="role__dates">Oct 2024 - Jul 2025</span>
+      <article class="entry entry--keep">
+        <div class="head">
+          <h3>Freelance Frontend Developer | Self-employed</h3>
+          <span class="dates">Oct 2024 – Jul 2025</span>
         </div>
-        <p class="role__org">Self-employed - Remote</p>
+        <p class="sub">Remote</p>
         <ul>
           <li>
-            Built a full-stack management application that raised a client's operational
-            productivity by an estimated <strong>15-25%</strong>.
+            Built a full-stack management application that replaced manual tracking; the client
+            reported an estimated 15–25% productivity gain.
           </li>
           <li>
-            Designed and built a real-time <strong>IoT dashboard UI in React</strong>, focused on
-            usability and live interactivity.
+            Built a real-time IoT dashboard UI in React focused on usability and live data
+            interaction.
           </li>
           <li>
-            Delivered complete product UI/UX from scratch against accessibility and design-system
-            guidelines, and shipped a fully responsive startup marketing site in Wix Studio with
-            customised CSS.
+            Delivered product UI from scratch against accessibility and design-system guidelines, plus
+            a responsive startup marketing site.
           </li>
         </ul>
       </article>
 
-      <article class="role">
-        <div class="role__head">
-          <h3 class="role__title">Full Stack Developer Intern</h3>
-          <span class="role__dates">Jan 2024 - Jul 2024</span>
+      <article class="entry entry--keep">
+        <div class="head">
+          <h3>Full Stack Developer Intern | Cuvette Tech</h3>
+          <span class="dates">Jan 2024 – Jul 2024</span>
         </div>
-        <p class="role__org">Cuvette Tech - Remote</p>
+        <p class="sub">Remote</p>
         <ul>
           <li>
-            Built <strong>Quizzie</strong>, a MERN-stack quiz builder with a responsive interface
-            implemented from Figma designs.
-          </li>
-          <li>
-            Built <strong>Task Manager</strong>, a full application with JWT authentication, CRUD
-            operations and secured REST API endpoints.
+            Built Quizzie, a MERN quiz builder from Figma designs, and a task manager with JWT auth
+            and secured REST endpoints.
           </li>
         </ul>
       </article>
 
-      <article class="role">
-        <div class="role__head">
-          <h3 class="role__title">Associate Developer L1</h3>
-          <span class="role__dates">Feb 2022 - Dec 2022</span>
+      <article class="entry entry--keep">
+        <div class="head">
+          <h3>Independent Study | Full Stack Development</h3>
+          <span class="dates">Jan 2023 – Dec 2023</span>
         </div>
-        <p class="role__org">Publicis Sapient - Bangalore, India</p>
         <ul>
           <li>
-            Developed frontend features for a <strong>high-traffic eCommerce platform</strong> on
-            Salesforce Commerce Cloud (SFCC).
+            Retrained from frontend into full-stack development, building small apps with
+            authentication and CRUD APIs.
+          </li>
+        </ul>
+      </article>
+
+      <article class="entry entry--keep">
+        <div class="head">
+          <h3>Associate Developer L1 | Publicis Sapient</h3>
+          <span class="dates">Feb 2022 – Dec 2022</span>
+        </div>
+        <p class="sub">Bangalore, India</p>
+        <ul>
+          <li>
+            Developed frontend features for a high-traffic eCommerce platform on Salesforce Commerce
+            Cloud, in a global delivery team serving European and US clients.
           </li>
           <li>
-            Led frontend development for a hotel-management system covering booking, room
-            availability and backend authentication, working in Agile teams and running code reviews
-            to uphold web-performance standards across releases.
+            Led frontend development of a hotel-management system (booking, availability,
+            authentication) in Agile teams, with code reviews against web-performance standards.
           </li>
         </ul>
       </article>
     </section>
 
     <section>
-      <!-- Deliberately excludes the studio work: it is already described, in
-           more relevant detail, under Experience. This section exists to show
-           independent React/MERN initiative outside of employment. -->
-      <h2>Projects</h2>
+      <h2>Open Source and Projects</h2>
 
-      <p class="project">
-        <span class="project__name">Workflow Builder</span> - Dynamic flowchart builder with
-        drag-and-drop nodes, Context API state management, and workflows persisted to local storage.
-        <span class="project__stack">React, React Flow, Context API</span>
-      </p>
+      <article class="entry entry--keep">
+        <h3>create-clientkit | Open-source npm CLI | v1.9.1 on npm</h3>
+        <p class="sub">TypeScript, Node.js, Vitest, GitHub Actions</p>
+        <ul>
+          <li>
+            Scaffolds client websites across Astro, React + Vite and Next.js with Tailwind CSS,
+            Bootstrap, Material UI or Chakra UI. A compatibility engine supports 22 stacks (740
+            configurations with optional features) and rejects unbuildable ones with a reason.
+          </li>
+          <li>
+            3,300+ automated tests run in CI on Windows, macOS and Linux and plan every supported
+            configuration; releases are published from CI with npm provenance.
+          </li>
+          <li>
+            Testable architecture: a single input-resolver boundary, pure planning that returns file
+            operations (enabling dry-run diffs), and atomic writes that leave the target untouched on
+            failure. The CLI bundles to one file with zero runtime dependencies.
+          </li>
+          <li>
+            Generated Astro sites include SEO metadata and an accessibility baseline, audited in CI
+            with axe-core and Lighthouse.
+          </li>
+        </ul>
+      </article>
 
-      <p class="project">
-        <span class="project__name">Versa Hub</span> - Multi-feature web app combining notes,
-        weather forecasts, movie recommendations and news by integrating several public APIs behind
-        one interface.
-        <span class="project__stack">React, Vite, REST APIs</span>
-      </p>
+      <article class="entry entry--keep">
+        <h3>WebNiyam | Multi-tenant CMS platform | In development</h3>
+        <p class="sub">React, TypeScript, REST APIs, PostgreSQL</p>
+        <ul>
+          <li>
+            Built the component-driven content management interface, media and forms handling,
+            role-based permissions and a versioned publishing UI for managing several websites from
+            one dashboard.
+          </li>
+        </ul>
+      </article>
 
-      <p class="project">
-        <span class="project__name">Portfolio (josephk.dev)</span> - Zero-framework-JS Astro build
-        with a canvas particle-portrait hero, a working in-page shell, and full reduced-motion and
-        keyboard-accessibility support.
-        <span class="project__stack">Astro, TypeScript, Canvas</span>
-      </p>
+      <article class="entry entry--keep">
+        <h3>Douthya | Collaborative task management | In development</h3>
+        <p class="sub">React, Node.js, Express, MongoDB</p>
+        <ul>
+          <li>
+            Multi-workspace platform with task assignment, custom roles and permission-based access
+            control.
+          </li>
+        </ul>
+      </article>
+
+      <article class="entry entry--keep">
+        <h3>josephk.dev | Portfolio | Live</h3>
+        <p class="sub">Astro, TypeScript, Canvas</p>
+        <ul>
+          <li>
+            Ships zero framework JavaScript, with a canvas particle-portrait hero, an in-page shell,
+            and full reduced-motion and keyboard-accessibility support.
+          </li>
+        </ul>
+      </article>
     </section>
 
     <section>
       <h2>Technical Skills</h2>
       <p class="skill">
-        <b>Languages:</b> TypeScript, JavaScript (ES6+), Java, Python, SQL, HTML5, CSS3
+        <strong>Languages:</strong> TypeScript, JavaScript (ES6+), HTML5, CSS3, SQL; working knowledge
+        of Java and Python
       </p>
       <p class="skill">
-        <b>Frontend:</b> React.js, Next.js, Astro, Vite, React Three Fiber, React Flow, Responsive
-        Design, Accessibility (WCAG)
+        <strong>Frameworks and Libraries:</strong> React 19, Next.js 15 (App Router), Astro, Vite,
+        TanStack Query, React Router 7, React Hook Form, Zod, React Flow
       </p>
       <p class="skill">
-        <b>Styling:</b> Tailwind CSS, Sass, CSS Modules, shadcn/ui, Radix UI, Material UI, Design
-        Systems, Design Tokens
+        <strong>UI and Styling:</strong> Tailwind CSS, shadcn/ui, Radix UI, Headless UI, Material UI,
+        Bootstrap, Sass, Design Systems, Design Tokens, Figma, i18n, WCAG 2.2 AA
       </p>
       <p class="skill">
-        <b>Backend:</b> Node.js, Express.js, RESTful APIs, MongoDB, PostgreSQL, Supabase, JWT
-        Authentication
+        <strong>Testing and Quality:</strong> Vitest, Playwright, axe-core, Lighthouse, code review,
+        cross-browser testing
       </p>
       <p class="skill">
-        <b>Tooling:</b> Git, GitHub Actions, CI/CD, Azure Static Web Apps, Vercel, Playwright,
-        Figma, Postman, Framer Motion, Agile / Scrum
+        <strong>APIs and Backend:</strong> REST APIs, SSE streaming, JWT and Microsoft Entra ID auth,
+        Azure Functions, Node.js, Express, PostgreSQL, MongoDB, Supabase, Calendly and Razorpay
+        integration
+      </p>
+      <p class="skill">
+        <strong>Tooling and Delivery:</strong> Git, GitHub Actions CI/CD, pnpm monorepos, npm
+        publishing, Vercel, Azure Static Web Apps, Azure Storage / Front Door, Agile / Scrum
+      </p>
+      <p class="skill">
+        <strong>Animation and 3D:</strong> three.js, React Three Fiber, GSAP, Lenis, Framer Motion,
+        Lottie, Canvas
+      </p>
+      <p class="skill">
+        <strong>AI-assisted Development:</strong> Claude Code, Cursor, ChatGPT
       </p>
     </section>
 
-    <section>
+    <section class="entry--keep">
       <h2>Education</h2>
-      <div class="edu__head">
-        <h3 class="edu__degree">B.Tech, Computer Science &amp; Engineering</h3>
-        <span class="role__dates">2017 - 2021</span>
+      <div class="head">
+        <h3>Bachelor of Technology (B.Tech), Computer Science and Engineering</h3>
+        <span class="dates">2017 – 2021</span>
       </div>
-      <p class="edu__org">
-        Sahrdaya College of Engineering and Technology - APJ Abdul Kalam Technological University
+      <p>
+        Sahrdaya College of Engineering and Technology, APJ Abdul Kalam Technological University,
+        Kerala, India
       </p>
+    </section>
+
+    <section class="entry--keep">
+      <h2>Languages</h2>
+      <p>English: fluent, professional working language</p>
     </section>
   </body>
 </html>

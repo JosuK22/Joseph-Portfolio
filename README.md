@@ -32,8 +32,8 @@ public/
   images/                 # joseph-retro-clean.png (particle source)
   sounds/                 # UI click + form-success blips
 resume/
-  Joseph-K-Anoj-Frontend-Engineer-CV.pdf   # the live CV; copied to public/resume.pdf
-  resume.html             # HTML resume generator source (superseded — see below)
+  resume.html             # source of the live CV — see below
+  Joseph-K-Anoj-CV.pdf    # built from it; copied to public/resume.pdf
   build-resume.mjs        # renders resume.html -> a PDF via headless Chrome
 emailjs/
   notification-template.html   # EmailJS template source (git-ignored, local only)
@@ -57,44 +57,29 @@ Nearly all copy lives as data, not markup:
 
 ## Resume
 
-The live download is a **hand-authored CV**, not generated:
+One CV for roles in India and abroad, generated from HTML:
 
 ```
-resume/Joseph-K-Anoj-Frontend-Engineer-CV.pdf   <- the real source of truth
-public/resume.pdf                               <- a copy of it; this is what ships
+resume/resume.html            <- the source of truth; edit this
+resume/Joseph-K-Anoj-CV.pdf   <- built from it
+public/resume.pdf             <- the same file; this is what ships
 ```
-
-To update it: edit the CV in whatever tool authored it, export a fresh PDF over
-`resume/Joseph-K-Anoj-Frontend-Engineer-CV.pdf`, then copy it into place:
 
 ```bash
-cp resume/Joseph-K-Anoj-Frontend-Engineer-CV.pdf public/resume.pdf
+node resume/build-resume.mjs             # rebuild the PDF in resume/ only
+node resume/build-resume.mjs --publish   # also update public/resume.pdf
 ```
 
-`resume/Joseph-K-Anoj-Frontend-Developer-CV.pdf` is the previous CV — superseded,
-and no longer shipped.
+It must stay two pages (the script warns otherwise). When a fact changes, change it in the CV
+first, then in `src/data/`, the `about` section and `src/scripts/terminal.ts`.
 
-It stays served at `/resume.pdf` so existing links and bookmarks keep working, but the
-hero button and the terminal's `resume` command both set `download=` so it saves under the
-real CV filename. Both paths read the same file — there is only one place to update.
+`resume/Joseph-K-Anoj-CV-submitted-2026-12.pdf` is the version sent to a job in December 2026,
+kept for reference. The two `Frontend-*-CV.pdf` files are older and no longer shipped.
 
-### The HTML resume generator (superseded, kept for reference)
+The PDF is served at `/resume.pdf` so existing links keep working; the download buttons and the
+terminal's `resume` command set `download=` so it saves as `Joseph-K-Anoj-CV.pdf`.
 
-`resume/resume.html` + `build-resume.mjs` render an alternative ATS-hardened one-pager with
-headless Chrome. It is **no longer what ships**, so it now writes to
-`resume/generated-resume.pdf` by default and needs an explicit flag to go live:
-
-```bash
-node resume/build-resume.mjs             # preview only, touches nothing live
-node resume/build-resume.mjs --publish   # overwrites public/resume.pdf
-```
-
-That guard exists because the script used to write straight to `public/resume.pdf` and
-would have silently replaced the real CV. If you settle on the hand-authored CV for good,
-deleting `resume/resume.html` and `resume/build-resume.mjs` is safe.
-
-If you ever go back to the generated one, these constraints are what keep it ATS-parseable
-(verified with pdf.js) and are documented in the stylesheet header too:
+These constraints keep it ATS-parseable and are documented in the stylesheet header too:
 
 | Never | Because |
 |---|---|

@@ -7,8 +7,8 @@ interface Props {
 }
 
 const {
-  title = 'Joseph K Anoj — Full Stack Developer · Frontend Specialist',
-  description = 'Full Stack Developer and Frontend Specialist building fast, accessible, responsive interfaces in React and Astro. Open to remote work and relocation.',
+  title = 'Joseph K Anoj — Frontend Engineer · React & TypeScript',
+  description = 'Frontend Engineer in Bangalore, India, building real-time, secure, accessible web applications in React, TypeScript and Next.js. Open to roles in India, remote worldwide and relocation.',
 } = Astro.props;
 
 // Structured data for search engines — only facts already on the page.
@@ -21,12 +21,16 @@ const person = {
   // (the hero draws the particle portrait instead). Naming it here and in
   // sitemap.xml is how search engines learn it is a picture of this person.
   image: 'https://josephk.dev/images/Joseph-img.jpg',
-  jobTitle: 'Full Stack Developer',
+  jobTitle: 'Frontend Engineer',
   description,
-  address: { '@type': 'PostalAddress', addressCountry: 'IN' },
+  address: { '@type': 'PostalAddress', addressLocality: 'Bangalore', addressCountry: 'IN' },
   alumniOf: { '@type': 'CollegeOrUniversity', name: 'Sahrdaya College of Engineering and Technology' },
   knowsAbout: ['React', 'Next.js', 'Astro', 'TypeScript', 'JavaScript', 'Node.js', 'Frontend engineering', 'Web accessibility'],
-  sameAs: ['https://github.com/JosuK22', 'https://linkedin.com/in/joseph-k-anoj'],
+  sameAs: [
+    'https://github.com/JosuK22',
+    'https://linkedin.com/in/joseph-k-anoj',
+    'https://www.npmjs.com/package/create-clientkit',
+  ],
 };
 ---
 
@@ -52,7 +56,7 @@ const person = {
     <meta property="og:image" content="https://josephk.dev/og.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Joseph K Anoj — Frontend Developer" />
+    <meta property="og:image:alt" content="Joseph K Anoj — Frontend Engineer" />
     <meta property="og:site_name" content="Joseph K Anoj" />
     <meta property="og:locale" content="en_US" />
 
