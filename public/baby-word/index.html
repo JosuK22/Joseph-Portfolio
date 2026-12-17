@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+  <meta name="referrer" content="no-referrer" />
+  <title>Private page</title>
+  <style>
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #111; color: #eee; font: 16px/1.5 system-ui, sans-serif; }
+    form { display: grid; gap: 12px; width: min(300px, 86vw); }
+    h1 { font-size: 20px; margin: 0; }
+    input, button { font: inherit; padding: 12px; border-radius: 8px; border: 1px solid #666; background: #1c1c1c; color: inherit; }
+    button { background: #eee; color: #111; font-weight: 600; cursor: pointer; }
+    button:disabled { opacity: .6; }
+    p { margin: 0; min-height: 1.5em; color: #ffb4a8; }
+  </style>
+</head>
+<body>
+  <form id="f">
+    <h1>Private page</h1>
+    <label for="p">Passcode</label>
+    <input id="p" type="password" autocomplete="current-password" autocapitalize="none" spellcheck="false" required autofocus />
+    <button id="b">Open</button>
+    <p id="m" role="alert"></p>
+  </form>
+  <noscript>This page needs JavaScript.</noscript>
+  <script>
+    (function () {
+      var f = document.getElementById("f"), p = document.getElementById("p"), b = document.getElementById("b"), m = document.getElementById("m");
+      f.addEventListener("submit", async function (e) {
+        e.preventDefault(); b.disabled = true; b.textContent = "Opening..."; m.textContent = "";
+        var html, buf;
+        try {
+          var r = await fetch("/baby-word/data.bin", { cache: "no-cache" });
+          if (!r.ok) throw 0;
+          buf = new Uint8Array(await r.arrayBuffer());
+        } catch (_) { return fail("Could not load the page. Check your connection."); }
+        try {
+          var s = crypto.subtle;
+          var base = await s.importKey("raw", new TextEncoder().encode(p.value.trim().toLowerCase()), "PBKDF2", false, ["deriveKey"]);
+          var key = await s.deriveKey({ name: "PBKDF2", hash: "SHA-256", salt: buf.slice(0, 16), iterations: 600000 }, base, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
+          html = new TextDecoder().decode(await s.decrypt({ name: "AES-GCM", iv: buf.slice(16, 28) }, key, buf.slice(28)));
+        } catch (_) { return fail("Wrong passcode."); }
+        document.open(); document.write(html); document.close();
+      });
+      function fail(t) { m.textContent = t; b.disabled = false; b.textContent = "Open"; p.select(); }
+    })();
+  </script>
+</body>
+</html>
