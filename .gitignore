@@ -19,3 +19,15 @@ temp/
 resume/generated-resume.pdf
 # EmailJS template source — kept locally, pasted into the EmailJS dashboard
 emailjs/
+# Windows
+Thumbs.db
+desktop.ini
+# scratch notes made with "New > Text Document"
+New Text Document*.txt
+# editor / tool leftovers
+*.tmp
+*.bak
+*.swp
+*.blend1
+# local Claude Code settings
+.claude/settings.local.json
