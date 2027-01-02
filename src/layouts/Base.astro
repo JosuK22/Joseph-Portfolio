@@ -11,6 +11,9 @@ const {
   description = 'Frontend Engineer in Bangalore, India, building real-time, secure, accessible web applications in React, TypeScript and Next.js. Open to roles in India, remote worldwide and relocation.',
 } = Astro.props;
 
+const webniyamKey = import.meta.env.PUBLIC_WEBNIYAM_KEY;
+const webniyamApi = import.meta.env.PUBLIC_WEBNIYAM_API;
+
 // Structured data for search engines — only facts already on the page.
 const person = {
   '@context': 'https://schema.org',
@@ -117,6 +120,21 @@ const person = {
     </noscript>
     <div class="scanlines" aria-hidden="true"></div>
     <slot />
+
+    {/* WebNiyam: fills [data-webniyam] elements with the published text. The
+        text in the markup stays as the fallback, so the page reads the same
+        if WebNiyam can't be reached. Only added when both values are set
+        (PUBLIC_WEBNIYAM_KEY, PUBLIC_WEBNIYAM_API), so a build without them is
+        exactly the old site. */}
+    {webniyamKey && webniyamApi && (
+      <script
+        is:inline
+        src="/webniyam.min.js"
+        data-site-key={webniyamKey}
+        data-api={webniyamApi}
+        defer
+      ></script>
+    )}
 
     <script>
       const CLICKABLE_SELECTOR = "a, button, [role='button'], input[type='submit'], input[type='button'], label[for]";
